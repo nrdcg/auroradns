@@ -23,7 +23,7 @@ func (c *Client) CreateZone(domain string) (*Zone, *http.Response, error) {
 func (c *Client) CreateZoneWithContext(ctx context.Context, domain string) (*Zone, *http.Response, error) {
 	body, err := json.Marshal(Zone{Name: domain})
 	if err != nil {
-		return nil, nil, fmt.Errorf("failed to marshall request body: %w", err)
+		return nil, nil, fmt.Errorf("failed to marshal request body: %w", err)
 	}
 
 	endpoint := c.baseURL.JoinPath("zones")

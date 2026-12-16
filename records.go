@@ -42,7 +42,7 @@ func (c *Client) CreateRecord(zoneID string, record Record) (*Record, *http.Resp
 func (c *Client) CreateRecordWithContext(ctx context.Context, zoneID string, record Record) (*Record, *http.Response, error) {
 	body, err := json.Marshal(record)
 	if err != nil {
-		return nil, nil, fmt.Errorf("failed to marshall request body: %w", err)
+		return nil, nil, fmt.Errorf("failed to marshal request body: %w", err)
 	}
 
 	endpoint := c.baseURL.JoinPath("zones", zoneID, "records")
